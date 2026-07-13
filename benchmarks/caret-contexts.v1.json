@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "zh-email-thanks",
+      "language": "zh-CN",
+      "prefix": "感谢您今天抽时间参加会议，我们已经记录了反馈，",
+      "suffix": "。如有遗漏，请随时告诉我。"
+    },
+    {
+      "id": "zh-schedule",
+      "language": "zh-CN",
+      "prefix": "如果大家周三下午都有空，我们可以",
+      "suffix": "，并在会前发出议程。"
+    },
+    {
+      "id": "zh-chat-late",
+      "language": "zh-CN",
+      "prefix": "路上有点堵，我大概会晚到十分钟，",
+      "suffix": "。"
+    },
+    {
+      "id": "zh-status",
+      "language": "zh-CN",
+      "prefix": "本周已经完成登录模块和单元测试，下一步",
+      "suffix": "。"
+    },
+    {
+      "id": "zh-request-file",
+      "language": "zh-CN",
+      "prefix": "麻烦把最新版合同发给我，收到后我会",
+      "suffix": "。"
+    },
+    {
+      "id": "zh-support",
+      "language": "zh-CN",
+      "prefix": "很抱歉给您带来不便，我们正在排查问题，预计",
+      "suffix": "恢复服务。"
+    },
+    {
+      "id": "zh-reminder",
+      "language": "zh-CN",
+      "prefix": "提醒一下，报销材料需要在本周五之前",
+      "suffix": "，逾期将顺延到下个月。"
+    },
+    {
+      "id": "zh-review",
+      "language": "zh-CN",
+      "prefix": "这个方案整体方向没有问题，不过在正式发布前还需要",
+      "suffix": "。"
+    },
+    {
+      "id": "zh-invite",
+      "language": "zh-CN",
+      "prefix": "欢迎加入项目组！稍后我会把文档和会议链接",
+      "suffix": "。"
+    },
+    {
+      "id": "zh-decision",
+      "language": "zh-CN",
+      "prefix": "综合成本、交付时间和维护风险，我建议暂时",
+      "suffix": "，等下个季度再重新评估。"
+    },
+    {
+      "id": "zh-followup",
+      "language": "zh-CN",
+      "prefix": "关于昨天讨论的数据迁移，我补充一点：",
+      "suffix": "，否则回滚会比较困难。"
+    },
+    {
+      "id": "zh-polite-close",
+      "language": "zh-CN",
+      "prefix": "以上是目前的进展，感谢大家的支持与配合，",
+      "suffix": "。"
+    },
+    {
+      "id": "en-email-thanks",
+      "language": "en-US",
+      "prefix": "Thank you for taking the time to meet today. We captured your feedback and",
+      "suffix": ". Please let me know if we missed anything."
+    },
+    {
+      "id": "en-schedule",
+      "language": "en-US",
+      "prefix": "If everyone is available on Wednesday afternoon, we can",
+      "suffix": " and send the agenda beforehand."
+    },
+    {
+      "id": "en-chat-late",
+      "language": "en-US",
+      "prefix": "Traffic is heavier than expected, so I will be about ten minutes late. Please",
+      "suffix": "."
+    },
+    {
+      "id": "en-status",
+      "language": "en-US",
+      "prefix": "This week we finished the sign-in flow and its unit tests. Next, we will",
+      "suffix": "."
+    },
+    {
+      "id": "en-request-file",
+      "language": "en-US",
+      "prefix": "Could you send me the latest contract? Once I receive it, I will",
+      "suffix": "."
+    },
+    {
+      "id": "en-support",
+      "language": "en-US",
+      "prefix": "We are sorry for the disruption. The team is investigating and expects to",
+      "suffix": " service shortly."
+    },
+    {
+      "id": "en-reminder",
+      "language": "en-US",
+      "prefix": "A quick reminder: please submit your expense documents by Friday so that we can",
+      "suffix": "."
+    },
+    {
+      "id": "en-review",
+      "language": "en-US",
+      "prefix": "The overall direction looks good, but before release we still need to",
+      "suffix": "."
+    },
+    {
+      "id": "en-invite",
+      "language": "en-US",
+      "prefix": "Welcome to the project! I will send you the documentation and meeting link",
+      "suffix": "."
+    },
+    {
+      "id": "en-decision",
+      "language": "en-US",
+      "prefix": "Considering cost, delivery time, and maintenance risk, I recommend that we",
+      "suffix": " and reassess next quarter."
+    },
+    {
+      "id": "en-followup",
+      "language": "en-US",
+      "prefix": "One follow-up on yesterday's data migration discussion: we should",
+      "suffix": ", otherwise rollback will be difficult."
+    },
+    {
+      "id": "en-polite-close",
+      "language": "en-US",
+      "prefix": "That is the current status. Thank you all for your support, and please",
+      "suffix": "."
+    }
+  ]
+}

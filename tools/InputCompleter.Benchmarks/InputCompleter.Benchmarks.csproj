@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <AssemblyName>InputCompleter.Benchmarks</AssemblyName>
+    <RootNamespace>InputCompleter.Benchmarks</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\InputCompleter.WindowsInterop\InputCompleter.WindowsInterop.csproj" />
+  </ItemGroup>
+</Project>

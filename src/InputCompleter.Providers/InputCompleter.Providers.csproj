@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>InputCompleter.Providers</RootNamespace>
+    <AssemblyName>InputCompleter.Providers</AssemblyName>
+    <NoWarn>$(NoWarn);SYSLIB1054</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\InputCompleter.Core\InputCompleter.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Models\model-manifest.json"
+                      LogicalName="InputCompleter.Providers.Models.model-manifest.json" />
+  </ItemGroup>
+</Project>

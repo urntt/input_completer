@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="src/InputCompleter.App/InputCompleter.App.csproj" />
+  <Project Path="src/InputCompleter.Core/InputCompleter.Core.csproj" />
+  <Project Path="src/InputCompleter.Providers/InputCompleter.Providers.csproj" />
+  <Project Path="src/InputCompleter.UiaBroker/InputCompleter.UiaBroker.csproj" />
+  <Project Path="src/InputCompleter.WindowsInterop/InputCompleter.WindowsInterop.csproj" />
+  <Project Path="tests/InputCompleter.Core.Tests/InputCompleter.Core.Tests.csproj" />
+  <Project Path="tests/InputCompleter.App.Tests/InputCompleter.App.Tests.csproj" />
+  <Project Path="tests/InputCompleter.Providers.Tests/InputCompleter.Providers.Tests.csproj" />
+  <Project Path="tests/InputCompleter.TestHost/InputCompleter.TestHost.csproj" />
+  <Project Path="tests/InputCompleter.WindowsInterop.Tests/InputCompleter.WindowsInterop.Tests.csproj" />
+  <Project Path="tools/InputCompleter.Benchmarks/InputCompleter.Benchmarks.csproj" />
+</Solution>

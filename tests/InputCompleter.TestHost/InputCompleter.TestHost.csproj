@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>InputCompleter.TestHost</AssemblyName>
+    <RootNamespace>InputCompleter.TestHost</RootNamespace>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+</Project>

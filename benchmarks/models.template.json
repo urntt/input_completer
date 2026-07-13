@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "candidates": [
+    {
+      "role": "qwen25Baseline",
+      "id": "qwen2.5-1.5b-instruct-q4_k_m",
+      "repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "revision": "62a8d092b0a1047016f3edbd0fde387598727aa5",
+      "fileName": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "length": 1117320736,
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "license": "Apache-2.0",
+      "quantization": "Q4_K_M",
+      "promptProfileVersion": 1,
+      "path": "REQUIRED: absolute or config-relative local GGUF path"
+    },
+    {
+      "role": "qwen35Base",
+      "id": "qwen3.5-0.8b-base",
+      "repository": "REQUIRED: reviewed GGUF artifact repository",
+      "revision": "REQUIRED: 40-character immutable commit SHA",
+      "fileName": "REQUIRED: exact GGUF file name",
+      "length": 0,
+      "sha256": "REQUIRED: 64-character SHA-256",
+      "license": "REQUIRED: verified artifact license",
+      "quantization": "REQUIRED: quantization name",
+      "promptProfileVersion": 1,
+      "path": "REQUIRED: absolute or config-relative local GGUF path"
+    },
+    {
+      "role": "qwen35PostTrained",
+      "id": "qwen3.5-0.8b-post-trained",
+      "repository": "REQUIRED: reviewed post-trained GGUF artifact repository",
+      "revision": "REQUIRED: 40-character immutable commit SHA",
+      "fileName": "REQUIRED: exact GGUF file name",
+      "length": 0,
+      "sha256": "REQUIRED: 64-character SHA-256",
+      "license": "REQUIRED: verified model and artifact license",
+      "quantization": "REQUIRED: quantization name",
+      "promptProfileVersion": 1,
+      "path": "REQUIRED: absolute or config-relative local GGUF path"
+    }
+  ]
+}

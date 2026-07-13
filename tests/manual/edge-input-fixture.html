@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Input Completer Edge Fixture</title>
+  <style>
+    body { font: 16px/1.45 "Segoe UI", sans-serif; margin: 32px auto; max-width: 820px; color: #202124; }
+    label { display: block; font-weight: 600; margin: 22px 0 6px; }
+    input, textarea, [contenteditable] { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #8a8f98; border-radius: 6px; font: inherit; }
+    button { margin: 8px 8px 0 0; padding: 8px 12px; }
+    textarea { min-height: 110px; resize: vertical; }
+    [contenteditable] { min-height: 72px; }
+    p { color: #59616d; }
+  </style>
+</head>
+<body>
+  <h1>Input Completer Edge acceptance fixture</h1>
+  <p>Each field is deliberately plain and local. Type, pause for a candidate, use Tab to accept, or Esc to dismiss.</p>
+
+  <label for="search">Search input</label>
+  <input id="search" type="search" autocomplete="off" value="What is">
+
+  <label for="textarea">Textarea</label>
+  <textarea id="textarea">Please complete this sentence: the fastest way to learn is</textarea>
+
+  <label for="editable">Contenteditable</label>
+  <div id="editable" contenteditable="true" role="textbox" aria-label="Contenteditable field">Hello, my</div>
+
+  <label for="chinese">Chinese input</label>
+  <input id="chinese" autocomplete="off" value="今天最有效的学习方式是">
+
+  <label for="middle">Caret in the middle</label>
+  <input id="middle" autocomplete="off" value="Alpha bravo delta echo">
+  <button type="button" onclick="resetMiddleCaret()">Reset middle caret</button>
+  <button type="button" onclick="document.getElementById('search').focus()">Move focus to search</button>
+
+  <label for="selection">Active selection (must not show a candidate)</label>
+  <input id="selection" value="The quick brown fox jumps" onfocus="this.setSelectionRange(4, 9)">
+
+  <label for="password">Password (must not show a candidate)</label>
+  <input id="password" type="password" autocomplete="new-password">
+
+  <script>
+    function resetMiddleCaret() {
+      const field = document.getElementById('middle');
+      field.focus();
+      field.setSelectionRange(12, 12);
+    }
+  </script>
+</body>
+</html>

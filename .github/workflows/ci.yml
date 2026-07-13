@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.301
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+      - name: Restore
+        run: dotnet restore InputCompleter.slnx --locked-mode
+      - name: Format
+        run: dotnet format InputCompleter.slnx --verify-no-changes --no-restore
+      - name: Build
+        run: dotnet build InputCompleter.slnx -c Release --no-restore -p:CI=true
+      - name: Test
+        run: dotnet test InputCompleter.slnx -c Release --no-build --collect "XPlat Code Coverage" --logger trx --results-directory artifacts/test-results
+      - name: Audit
+        run: dotnet list InputCompleter.slnx package --vulnerable --include-transitive
+      - name: Install Inno Setup
+        run: choco install innosetup --version=6.7.3 --no-progress -y
+      - name: Package installer, portable ZIP, and SBOM
+        shell: powershell
+        run: .\scripts\package.ps1 -Version 0.1.0-beta.2 -GenerateUpgradeFixture
+      - name: Smoke test installer and uninstaller
+        shell: powershell
+        run: .\scripts\smoke-installer.ps1 -PreviousSetupPath artifacts/installer-fixtures/InputCompleter-0.1.0-beta.1-win-x64-setup.exe -AllowPurgeCurrentUserData
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: artifacts/test-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-release-candidate
+          path: artifacts/release

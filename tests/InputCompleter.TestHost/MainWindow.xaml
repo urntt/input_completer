@@ -1,0 +1,112 @@
+<Window x:Class="InputCompleter.TestHost.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+        xmlns:local="clr-namespace:InputCompleter.TestHost"
+        Title="Input Completer Manual Test Host"
+        Width="900"
+        Height="820"
+        MinWidth="700"
+        MinHeight="600"
+        Loaded="WindowLoaded">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock FontFamily="Segoe UI Semibold"
+                       FontSize="26"
+                       Text="Input Completer manual test host" />
+            <TextBlock Margin="0,6,0,18"
+                       FontSize="14"
+                       Foreground="#555"
+                       TextWrapping="Wrap"
+                       Text="Run Input Completer, type at least two characters, wait for the ghost candidate, then use Tab to accept or Esc to dismiss. Each control below isolates a capture/insertion or privacy boundary." />
+
+            <GroupBox Header="WPF TextBox scenarios">
+                <StackPanel>
+                    <TextBlock Text="Single-line, caret at end" />
+                    <TextBox automation:AutomationProperties.Name="WPF single-line edit"
+                             Text="Please complete this sentence: the fastest way to learn is" />
+
+                    <TextBlock Text="Multi-line (new lines in the suggestion must be rejected)" />
+                    <TextBox automation:AutomationProperties.Name="WPF multi-line edit"
+                             AcceptsReturn="True"
+                             Height="92"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             Text="First paragraph.&#10;Continue this second line with" />
+
+                    <TextBlock Text="Caret in the middle — click Reset middle caret before typing" />
+                    <DockPanel LastChildFill="True">
+                        <Button DockPanel.Dock="Right"
+                                Click="ResetMiddleCaretClick"
+                                Content="Reset middle caret" />
+                        <TextBox x:Name="MiddleCaretTextBox"
+                                 automation:AutomationProperties.Name="WPF middle-caret edit"
+                                 Text="Alpha bravo delta echo" />
+                    </DockPanel>
+
+                    <TextBlock Text="Active selection — click Reset selection; completion must remain hidden" />
+                    <DockPanel LastChildFill="True">
+                        <Button DockPanel.Dock="Right"
+                                Click="ResetSelectionClick"
+                                Content="Reset selection" />
+                        <TextBox x:Name="SelectionTextBox"
+                                 automation:AutomationProperties.Name="WPF selected-text edit"
+                                 Text="The quick brown fox jumps" />
+                    </DockPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Sensitive target">
+                <StackPanel>
+                    <TextBlock TextWrapping="Wrap"
+                               Text="PasswordBox — type a disposable value. No context may be captured, no request sent, and no overlay shown." />
+                    <PasswordBox automation:AutomationProperties.Name="WPF password edit"
+                                 InputMethod.IsInputMethodEnabled="False" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="IME composition">
+                <StackPanel>
+                    <TextBlock TextWrapping="Wrap"
+                               Text="Switch to a Chinese/Japanese/Korean IME. While the composition candidate window is open, the completion overlay must remain hidden; generation may start only after composition commits." />
+                    <TextBox automation:AutomationProperties.Name="WPF IME edit"
+                             InputMethod.IsInputMethodEnabled="True"
+                             InputMethod.PreferredImeState="On"
+                             Language="zh-CN" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Native Win32 EDIT controls">
+                <StackPanel>
+                    <DockPanel LastChildFill="False">
+                        <TextBlock VerticalAlignment="Center"
+                                   Text="Single-line EDIT created directly with CreateWindowExW; initial caret is in the middle." />
+                        <Button DockPanel.Dock="Right"
+                                Margin="12,0,0,0"
+                                Click="ResetNativeEndCaretClick"
+                                Content="Reset native end caret" />
+                    </DockPanel>
+                    <Border Height="42" Margin="0,4,0,12" BorderBrush="#888" BorderThickness="1">
+                        <local:NativeEditHost x:Name="NativeSingleLineEditHost"
+                                              automation:AutomationProperties.Name="Native Win32 single-line edit"
+                                              InitialText="Native edit insertion point test"
+                                              InitialSelectionStart="12" />
+                    </Border>
+
+                    <TextBlock Text="Multi-line EDIT (TextPattern/legacy Win32 fallback and scrolling)." />
+                    <Border Height="90" Margin="0,4,0,4" BorderBrush="#888" BorderThickness="1">
+                        <local:NativeEditHost automation:AutomationProperties.Name="Native Win32 multi-line edit"
+                                              InitialText="Native first line&#13;&#10;Continue the second line with"
+                                              InitialSelectionStart="44"
+                                              IsMultiline="True" />
+                    </Border>
+                </StackPanel>
+            </GroupBox>
+
+            <TextBlock Margin="0,0,0,24"
+                       Foreground="#555"
+                       TextWrapping="Wrap"
+                       Text="Also verify rapid typing cancels stale candidates, focus switching hides the overlay, and Ctrl/Alt/Win shortcuts are never swallowed. See this project's README.md for the complete checklist." />
+        </StackPanel>
+    </ScrollViewer>
+</Window>
